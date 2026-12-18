@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Studio | Agencia Digital Creativa</title>
+    <meta name="description" content="Transformamos ideas en experiencias digitales. Diseño gráfico, desarrollo web, edición de vídeo y miniaturas para YouTube, creadores y marcas.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter y Space Grotesk para un look tech/startup -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        nova: {
+                            bg: '#050508',
+                            surface: '#0B0B14',
+                            blue: '#00D2FF',
+                            purple: '#7C3AED',
+                            cyan: '#38BDF8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050508;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Efectos de luz espacial / Nova */
+        .nova-glow-bg {
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(0, 210, 255, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(124, 58, 237, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 50% 80%, rgba(56, 189, 248, 0.08) 0%, transparent 50%);
+        }
+
+        .nova-card {
+            background: rgba(11, 11, 20, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .nova-card:hover {
+            border-color: rgba(0, 210, 255, 0.35);
+            box-shadow: 0 12px 32px -8px rgba(0, 210, 255, 0.15), 0 0 18px rgba(124, 58, 237, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .btn-nova {
+            background: linear-gradient(135deg, #00D2FF 0%, #7C3AED 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.25);
+        }
+
+        .btn-nova:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(124, 58, 237, 0.45);
+        }
+
+        .text-gradient {
+            background: linear-gradient(90deg, #00D2FF 0%, #A855F7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="nova-glow-bg antialiased selection:bg-nova-blue/30 selection:text-white">
+
+    <!-- Navbar fija -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-nova-bg/75 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Nova Studio -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-nova-blue to-nova-purple flex items-center justify-center shadow-lg shadow-nova-blue/20 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                        </svg>
+                    </div>
+                    <span class="font-display text-xl font-bold tracking-tight">Nova <span class="text-gradient">Studio</span></span>
+                </a>
+
+                <!-- Navegación Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                    <a href="#servicios" class="hover:text-white transition-colors">Servicios</a>
+                    <a href="#portafolio" class="hover:text-white transition-colors">Portafolio</a>
+                    <a href="#nosotros" class="hover:text-white transition-colors">Nosotros</a>
+                    <a href="#proceso" class="hover:text-white transition-colors">Proceso</a>
+                    <a href="#ayuda" class="hover:text-white transition-colors">Ayuda</a>
+                    <button id="open-admin-desktop" class="hover:text-nova-blue transition-colors flex items-center gap-1.5" title="Panel de Administración">
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                        Admin
+                    </button>
+                    <a href="#contacto" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/10 transition-all">Solicitar proyecto</a>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-nova-surface/95 backdrop-blur-xl border-b border-white/10">
+            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col">
+                <a href="#servicios" class="px-3 py-2.5 rounded-lg text-gray-300 hover:text-white hover:bg-white/5 font-medium">Servicios</a>
+                <a href="#portafolio" class="px-3 py-2.5 rounded-lg text-gray-300 hover:text-white hover:bg-white/5 font-medium">Portafolio</a>
+                <a href="#nosotros" class="px-3 py-2.5 rounded-lg text-gray-300 hover:text-white hover:bg-white/5 font-medium">Nosotros</a>
+                <a href="#proceso" class="px-3 py-2.5 rounded-lg text-gray-300 hover:text-white hover:bg-white/5 font-medium">Proceso</a>
+                <a href="#ayuda" class="px-3 py-2.5 rounded-lg text-gray-300 hover:text-white hover:bg-white/5 font-medium">Ayuda</a>
+                <button id="open-admin-mobile" class="px-3 py-2.5 rounded-lg text-nova-blue hover:bg-white/5 font-medium text-left flex items-center gap-2">
+                    <i data-lucide="lock" class="w-4 h-4"></i> Panel Admin
+                </button>
+                <a href="#contacto" class="mt-2 px-4 py-3 rounded-xl btn-nova text-center font-semibold text-white">Solicitar proyecto</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm text-nova-cyan mb-8">
+                <span class="w-2 h-2 rounded-full bg-nova-blue animate-pulse"></span>
+                Agencia digital creativa para marcas, creadores y gaming
+            </div>
+            
+            <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight max-w-4xl mx-auto leading-[1.1] mb-6">
+                Transformamos ideas en <span class="text-gradient">experiencias digitales</span>
+            </h1>
+            
+            <p class="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Ayudamos a creadores de contenido, proyectos gaming y empresas a destacar con diseño de alto impacto, páginas web modernas y edición estratégica.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#contacto" class="w-full sm:w-auto px-8 py-4 rounded-2xl btn-nova font-semibold text-white text-base flex items-center justify-center gap-2">
+                    Solicitar proyecto
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="#portafolio" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 font-semibold text-white text-base transition-all">
+                    Ver trabajos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Servicios -->
+    <section id="servicios" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold mb-4">Nuestros <span class="text-gradient">Servicios</span></h2>
+                <p class="text-gray-400">Soluciones creativas diseñadas para multiplicar tu alcance y profesionalizar tu presencia digital.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Servicio 1 -->
+                <div class="nova-card rounded-2xl p-8">
+                    <div class="w-12 h-12 rounded-xl bg-nova-blue/15 text-nova-blue flex items-center justify-center mb-6">
+                        <i data-lucide="image" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Diseño de miniaturas profesionales</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Miniaturas optimizadas para maximizar el CTR en YouTube, con composición, iluminación y psicología visual de alto nivel.</p>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="nova-card rounded-2xl p-8">
+                    <div class="w-12 h-12 rounded-xl bg-nova-purple/15 text-nova-purple flex items-center justify-center mb-6">
+                        <i data-lucide="globe" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Creación de páginas web modernas</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Webs rápidas, responsive y con estética startup para negocios, portafolios, comunidades y lanzamientos de productos.</p>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="nova-card rounded-2xl p-8">
+                    <div class="w-12 h-12 rounded-xl bg-nova-cyan/15 text-nova-cyan flex items-center justify-center mb-6">
+                        <i data-lucide="film" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Edición de vídeos para YouTube y redes</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Edición dinámica con retención estudiada, subtítulos animados, efectos de sonido y ritmo perfecto para Shorts, Reels y vídeos largos.</p>
+                </div>
+
+                <!-- Servicio 4 -->
+                <div class="nova-card rounded-2xl p-8">
+                    <div class="w-12 h-12 rounded-xl bg-nova-blue/15 text-nova-blue flex items-center justify-center mb-6">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Diseño de logos y branding</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Construimos identidades visuales memorables que transmiten autoridad, innovación y diferencian tu marca desde el primer vistazo.</p>
+                </div>
+
+                <!-- Servicio 5 -->
+                <div class="nova-card rounded-2xl p-8 md:col-span-2 lg:col-span-2">
+                    <div class="w-12 h-12 rounded-xl bg-nova-purple/15 text-nova-purple flex items-center justify-center mb-6">
+                        <i data-lucide="gamepad-2" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Diseños para videojuegos y comunidades</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Banners, overlays para Twitch/Kick, arte para servidores de Discord, kits de esports y visuales gaming con estética futurista y limpia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2.5 Precios / Tarifas -->
+    <section id="precios" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold mb-4">Nuestras <span class="text-gradient">Tarifas</span></h2>
+                <p class="text-gray-400">Precios transparentes y adaptados al nivel de detalle de tu proyecto.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="nova-card rounded-2xl p-6 flex items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-display font-bold text-white">🎨 Miniatura YouTube</h3>
+                        <p class="text-xs text-gray-400 mt-1">Diseño individual de alto CTR</p>
+                    </div>
+                    <span class="font-display font-bold text-lg text-nova-blue whitespace-nowrap">15–30 €</span>
+                </div>
+
+                <div class="nova-card rounded-2xl p-6 flex items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-display font-bold text-white">🎨 Pack de 5 miniaturas</h3>
+                        <p class="text-xs text-gray-400 mt-1">Ahorra en tu contenido semanal</p>
+                    </div>
+                    <span class="font-display font-bold text-lg text-nova-blue whitespace-nowrap">65–120 €</span>
+                </div>
+
+                <div class="nova-card rounded-2xl p-6 flex items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-display font-bold text-white">🎬 Edición de un Short</h3>
+                        <p class="text-xs text-gray-400 mt-1">Reels, TikTok o YouTube Shorts</p>
+                    </div>
+                    <span class="font-display font-bold text-lg text-nova-cyan whitespace-nowrap">15–35 €</span>
+                </div>
+
+                <div class="nova-card rounded-2xl p-6 flex items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-display font-bold text-white">🎥 Edición de vídeo largo</h3>
+                        <p class="text-xs text-gray-400 mt-1">Ritmo dinámico y retención</p>
+                    </div>
+                    <span class="font-display font-bold text-lg text-nova-cyan whitespace-nowrap">40–120 €</span>
+                </div>
+
+                <div class="nova-card rounded-2xl p-6 flex items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-display font-bold text-white">🌐 Landing page (1 página)</h3>
+                        <p class="text-xs text-gray-400 mt-1">Ideal para lanzamientos o servicios</p>
+                    </div>
+                    <span class="font-display font-bold text-lg text-nova-purple whitespace-nowrap">80–180 €</span>
+                </div>
+
+                <div class="nova-card rounded-2xl p-6 flex items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-display font-bold text-white">💻 Web básica (4-5 páginas)</h3>
+                        <p class="text-xs text-gray-400 mt-1">Presencia profesional completa</p>
+                    </div>
+                    <span class="font-display font-bold text-lg text-nova-purple whitespace-nowrap">250–500 €</span>
+                </div>
+
+                <div class="nova-card rounded-2xl p-6 flex items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-display font-bold text-white">🛒 Tienda online</h3>
+                        <p class="text-xs text-gray-400 mt-1">E-commerce listo para vender</p>
+                    </div>
+                    <span class="font-display font-bold text-lg text-nova-purple whitespace-nowrap">500–1.000 €</span>
+                </div>
+
+                <div class="nova-card rounded-2xl p-6 flex items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-display font-bold text-white">🖌️ Logo</h3>
+                        <p class="text-xs text-gray-400 mt-1">Identidad visual única para tu marca</p>
+                    </div>
+                    <span class="font-display font-bold text-lg text-nova-blue whitespace-nowrap">50–150 €</span>
+                </div>
+
+                <div class="nova-card rounded-2xl p-6 flex items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-display font-bold text-white">🎨 Banner YouTube/Twitch</h3>
+                        <p class="text-xs text-gray-400 mt-1">Optimizado para todos los dispositivos</p>
+                    </div>
+                    <span class="font-display font-bold text-lg text-nova-blue whitespace-nowrap">20–50 €</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Portafolio -->
+    <section id="portafolio" class="py-20 lg:py-28 bg-nova-surface/40 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold mb-4">Proyectos <span class="text-gradient">Destacados</span></h2>
+                    <p class="text-gray-400 max-w-xl">Una muestra de trabajos creados para creadores de contenido, proyectos gaming y empresas digitales.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Proyecto 1 -->
+                <div class="nova-card rounded-2xl overflow-hidden group">
+                    <div class="aspect-video bg-gradient-to-br from-blue-950 via-nova-surface to-purple-950 relative overflow-hidden flex items-center justify-center">
+                        <img src="https://placehold.co/600x340/0B0B14/00D2FF?text=Miniatura+YouTube+Pro" alt="Miniatura YouTube" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-nova-blue uppercase tracking-wider">Miniaturas YouTube</span>
+                        <h3 class="font-display text-lg font-bold mt-2 mb-1">Serie Viral Gaming</h3>
+                        <p class="text-gray-400 text-sm">Aumento del 14.2% de CTR en las primeras 48 horas.</p>
+                    </div>
+                </div>
+
+                <!-- Proyecto 2 -->
+                <div class="nova-card rounded-2xl overflow-hidden group">
+                    <div class="aspect-video bg-gradient-to-br from-purple-950 via-nova-surface to-blue-950 relative overflow-hidden flex items-center justify-center">
+                        <img src="https://placehold.co/600x340/0B0B14/A855F7?text=Web+Startup+SaaS" alt="Web Startup" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-nova-purple uppercase tracking-wider">Desarrollo Web</span>
+                        <h3 class="font-display text-lg font-bold mt-2 mb-1">Plataforma Tech & Startup</h3>
+                        <p class="text-gray-400 text-sm">Landing page ultrarrápida optimizada para conversión.</p>
+                    </div>
+                </div>
+
+                <!-- Proyecto 3 -->
+                <div class="nova-card rounded-2xl overflow-hidden group">
+                    <div class="aspect-video bg-gradient-to-br from-cyan-950 via-nova-surface to-indigo-950 relative overflow-hidden flex items-center justify-center">
+                        <img src="https://placehold.co/600x340/0B0B14/38BDF8?text=Branding+Esports" alt="Branding Esports" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-nova-cyan uppercase tracking-wider">Branding & Gaming</span>
+                        <h3 class="font-display text-lg font-bold mt-2 mb-1">Identidad Club Esports</h3>
+                        <p class="text-gray-400 text-sm">Logotipo, paleta visual, overlays y banners completos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Sobre Nova Studio -->
+    <section id="nosotros" class="py-20 lg:py-28">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mb-6">Sobre <span class="text-gradient">Nova Studio</span></h2>
+            <p class="text-lg sm:text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto">
+                Somos un estudio creativo digital enfocado en ayudar a marcas, creadores de contenido y proyectos gamers a destacar en internet. Combinamos diseño estratégico, tecnología moderna y ritmo visual actual para convertir cualquier idea en un proyecto de alto nivel.
+            </p>
+        </div>
+    </section>
+
+    <!-- 5. Proceso de trabajo -->
+    <section id="proceso" class="py-20 lg:py-28 bg-nova-surface/40 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold mb-4">Nuestro <span class="text-gradient">Proceso</span></h2>
+                <p class="text-gray-400">Un flujo claro, rápido y transparente de principio a fin.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="nova-card rounded-2xl p-6 relative">
+                    <span class="font-display text-4xl font-bold text-white/10">01</span>
+                    <h3 class="font-display text-lg font-bold mt-3 mb-2">Contacto y análisis</h3>
+                    <p class="text-gray-400 text-sm">Escuchamos tu idea, objetivos y estilo para definir la mejor estrategia.</p>
+                </div>
+                <div class="nova-card rounded-2xl p-6 relative">
+                    <span class="font-display text-4xl font-bold text-white/10">02</span>
+                    <h3 class="font-display text-lg font-bold mt-3 mb-2">Diseño y creación</h3>
+                    <p class="text-gray-400 text-sm">Desarrollamos el diseño, web o vídeo cuidando cada detalle visual.</p>
+                </div>
+                <div class="nova-card rounded-2xl p-6 relative">
+                    <span class="font-display text-4xl font-bold text-white/10">03</span>
+                    <h3 class="font-display text-lg font-bold mt-3 mb-2">Revisiones</h3>
+                    <p class="text-gray-400 text-sm">Pulimos contigo los detalles hasta que el resultado supere tus expectativas.</p>
+                </div>
+                <div class="nova-card rounded-2xl p-6 relative">
+                    <span class="font-display text-4xl font-bold text-white/10">04</span>
+                    <h3 class="font-display text-lg font-bold mt-3 mb-2">Entrega final</h3>
+                    <p class="text-gray-400 text-sm">Te entregamos todo listo para publicar, escalar y destacar online.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Contacto -->
+    <section id="contacto" class="py-20 lg:py-28">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="nova-card rounded-3xl p-8 sm:p-12 border-white/10">
+                <div class="text-center mb-10">
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold mb-3">¿Listo para tu <span class="text-gradient">próximo proyecto?</span></h2>
+                    <p class="text-gray-400 text-sm sm:text-base">Cuéntanos tu idea y te responderemos lo antes posible.</p>
+                </div>
+
+                <form id="contact-form" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-2">Nombre</label>
+                            <input type="text" id="nombre" required placeholder="Tu nombre o marca" class="w-full px-4 py-3.5 rounded-xl bg-black/50 border border-white/10 text-white focus:outline-none focus:border-nova-blue transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-2">Email</label>
+                            <input type="email" id="email" required placeholder="tu@email.com" class="w-full px-4 py-3.5 rounded-xl bg-black/50 border border-white/10 text-white focus:outline-none focus:border-nova-blue transition-colors">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-gray-400 mb-2">Servicio solicitado</label>
+                        <select id="servicio" class="w-full px-4 py-3.5 rounded-xl bg-black/50 border border-white/10 text-white focus:outline-none focus:border-nova-blue transition-colors">
+                            <option value="Miniatura YouTube (15–30 €)">🎨 Miniatura YouTube — 15–30 €</option>
+                            <option value="Pack de 5 miniaturas (65–120 €)">🎨 Pack de 5 miniaturas — 65–120 €</option>
+                            <option value="Edición de un Short (15–35 €)">🎬 Edición de un Short — 15–35 €</option>
+                            <option value="Edición de vídeo largo (40–120 €)">🎥 Edición de vídeo largo — 40–120 €</option>
+                            <option value="Landing page (80–180 €)">🌐 Landing page (1 página) — 80–180 €</option>
+                            <option value="Web básica 4-5 páginas (250–500 €)">💻 Web básica (4-5 páginas) — 250–500 €</option>
+                            <option value="Tienda online (500–1.000 €)">🛒 Tienda online — 500–1.000 €</option>
+                            <option value="Logo (50–150 €)">🖌️ Logo — 50–150 €</option>
+                            <option value="Banner YouTube/Twitch (20–50 €)">🎨 Banner para YouTube/Twitch — 20–50 €</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-gray-400 mb-2">Descripción del proyecto</label>
+                        <textarea id="descripcion" rows="4" required placeholder="Explícanos brevemente qué necesitas..." class="w-full px-4 py-3.5 rounded-xl bg-black/50 border border-white/10 text-white focus:outline-none focus:border-nova-blue transition-colors resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-xl btn-nova font-semibold text-white text-base">
+                        Enviar solicitud de proyecto
+                    </button>
+                </form>
+
+                <!-- Bloque de pago por Bizum -->
+                <div class="mt-8 p-5 rounded-2xl bg-gradient-to-r from-nova-blue/10 via-nova-surface/80 to-nova-purple/10 border border-nova-blue/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 text-center sm:text-left">
+                        <div class="w-12 h-12 rounded-xl bg-nova-blue/20 text-nova-blue flex items-center justify-center shrink-0">
+                            <i data-lucide="smartphone" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-base">Pago rápido por Bizum</h3>
+                            <p class="text-xs text-gray-400">Envía tu pago o señal al número oficial de Nova Studio</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="font-display font-bold text-lg text-nova-cyan tracking-wide">+34 620 41 63 24</span>
+                        <button type="button" id="copy-bizum-btn" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/10 transition-all flex items-center gap-1.5">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span id="copy-bizum-text">Copiar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Botones Redes Sociales -->
+                <div class="mt-10 pt-8 border-t border-white/10 flex flex-wrap items-center justify-center gap-4">
+                    <a href="#" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-gray-300 hover:text-white transition-all flex items-center gap-2">
+                        <i data-lucide="instagram" class="w-4 h-4"></i> Instagram
+                    </a>
+                    <a href="#" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-gray-300 hover:text-white transition-all flex items-center gap-2">
+                        <i data-lucide="youtube" class="w-4 h-4"></i> YouTube
+                    </a>
+                    <a href="#" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-gray-300 hover:text-white transition-all flex items-center gap-2">
+                        <i data-lucide="twitter" class="w-4 h-4"></i> X / Twitter
+                    </a>
+                    <a href="#" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-gray-300 hover:text-white transition-all flex items-center gap-2">
+                        <i data-lucide="message-square" class="w-4 h-4"></i> Discord
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Panel de Ayuda y Dudas -->
+    <section id="ayuda" class="py-20 lg:py-28 bg-nova-surface/40 border-t border-white/5">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold mb-4">Centro de <span class="text-gradient">Ayuda y Dudas</span></h2>
+                <p class="text-gray-400 text-sm sm:text-base">¿Tienes alguna pregunta sobre precios, tiempos de entrega o servicios? Escríbela aquí y te responderemos directamente.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Formulario para enviar duda -->
+                <div class="nova-card rounded-2xl p-6 sm:p-8">
+                    <h3 class="font-display text-xl font-bold mb-5 flex items-center gap-2">
+                        <i data-lucide="help-circle" class="w-5 h-5 text-nova-cyan"></i>
+                        Envía tu duda
+                    </h3>
+                    <form id="help-form" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-2">Tu nombre</label>
+                            <input type="text" id="help-name" required placeholder="Ej: Carlos" class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white focus:outline-none focus:border-nova-cyan transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-2">Tu duda o pregunta</label>
+                            <textarea id="help-question" rows="4" required placeholder="Escribe aquí tu consulta..." class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white focus:outline-none focus:border-nova-cyan transition-colors resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl btn-nova font-semibold text-white">Enviar duda</button>
+                        <p id="help-sent-msg" class="text-xs text-nova-cyan text-center hidden">¡Duda enviada! Pronto verás la respuesta aquí.</p>
+                    </form>
+                </div>
+
+                <!-- Lista de Dudas y Respuestas públicas -->
+                <div class="nova-card rounded-2xl p-6 sm:p-8 flex flex-col">
+                    <h3 class="font-display text-xl font-bold mb-5 flex items-center gap-2">
+                        <i data-lucide="message-circle" class="w-5 h-5 text-nova-purple"></i>
+                        Consultas recientes
+                    </h3>
+                    <div id="public-help-list" class="space-y-4 overflow-y-auto max-h-[340px] pr-1 flex-1">
+                        <p class="text-gray-500 text-sm">Aún no hay dudas publicadas. ¡Sé el primero en preguntar!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 border-t border-white/5 text-center text-gray-500 text-sm">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>© 2026 Nova Studio. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal de confirmación (reemplazo elegante de alert) -->
+    <div id="success-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="nova-card rounded-2xl p-8 max-w-sm w-full text-center border-nova-blue/40">
+            <div class="w-14 h-14 rounded-full bg-nova-blue/20 text-nova-blue flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold mb-2">¡Solicitud recibida!</h3>
+            <p class="text-gray-400 text-sm mb-6">Gracias por contactar con Nova Studio. Revisaremos tu idea y te responderemos muy pronto.</p>
+            <button id="close-modal" class="w-full py-3 rounded-xl btn-nova font-semibold text-white">Entendido</button>
+        </div>
+    </div>
+
+    <!-- Modal de Contraseña para Admin -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="nova-card rounded-2xl p-8 max-w-sm w-full border-nova-purple/40 relative">
+            <button id="close-login-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="w-12 h-12 rounded-xl bg-nova-purple/20 text-nova-purple flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-center mb-2">Acceso Restringido</h3>
+            <p class="text-gray-400 text-sm text-center mb-6">Introduce la contraseña para entrar al panel de Nova Studio.</p>
+            <form id="admin-login-form" class="space-y-4">
+                <input type="password" id="admin-password" placeholder="Contraseña" class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/10 text-white text-center tracking-widest focus:outline-none focus:border-nova-purple">
+                <p id="login-error" class="text-red-400 text-xs text-center hidden">Contraseña incorrecta. Inténtalo de nuevo.</p>
+                <button type="submit" class="w-full py-3 rounded-xl btn-nova font-semibold text-white">Entrar al Panel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Panel de Administración (Ingresos y Solicitudes) -->
+    <div id="admin-panel" class="fixed inset-0 z-50 hidden bg-nova-bg/98 backdrop-blur-xl overflow-y-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Cabecera del Panel -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10 mb-8">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-nova-blue to-nova-purple flex items-center justify-center text-white">
+                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display text-2xl font-bold text-white">Panel de Control — Nova Studio</h2>
+                        <p class="text-xs text-gray-400">Gestión de ingresos diarios y solicitudes de clientes</p>
+                    </div>
+                </div>
+                <button id="close-admin-panel" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-medium flex items-center justify-center gap-2 transition-colors">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    Cerrar Panel
+                </button>
+            </div>
+
+            <!-- Grid Principal del Panel -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Columna Izquierda: Ingresos -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Tarjeta de Total Filtrado -->
+                    <div class="nova-card rounded-2xl p-6 sm:p-8 border-nova-blue/30">
+                        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                            <span class="text-sm font-medium text-gray-400">Ingresos generados</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button data-period="today" class="period-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-nova-blue text-black transition-all">Hoy</button>
+                                <button data-period="week" class="period-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-gray-300 hover:bg-white/20 transition-all">Última semana</button>
+                                <button data-period="month" class="period-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-gray-300 hover:bg-white/20 transition-all">Último mes</button>
+                                <button data-period="year" class="period-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-gray-300 hover:bg-white/20 transition-all">Último año</button>
+                            </div>
+                        </div>
+                        <div class="font-display text-4xl sm:text-5xl font-bold text-white" id="total-income-display">0.00 €</div>
+                        <p class="text-xs text-nova-cyan mt-2" id="income-period-label">Mostrando ingresos de: Hoy</p>
+                    </div>
+
+                    <!-- Formulario para añadir dinero diario -->
+                    <div class="nova-card rounded-2xl p-6">
+                        <h3 class="font-display text-lg font-bold mb-4 flex items-center gap-2">
+                            <i data-lucide="plus-circle" class="w-5 h-5 text-nova-blue"></i>
+                            Registrar ingreso diario
+                        </h3>
+                        <form id="income-form" class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                            <input type="number" step="0.01" min="0" id="income-amount" required placeholder="Cantidad (€)" class="px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white focus:outline-none focus:border-nova-blue">
+                            <input type="date" id="income-date" required class="px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white focus:outline-none focus:border-nova-blue">
+                            <input type="text" id="income-note" placeholder="Concepto (ej: Miniatura)" class="px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white focus:outline-none focus:border-nova-blue">
+                            <button type="submit" class="py-3 px-4 rounded-xl btn-nova font-semibold text-white">Añadir</button>
+                        </form>
+                    </div>
+
+                    <!-- Historial de ingresos -->
+                    <div class="nova-card rounded-2xl p-6">
+                        <h3 class="font-display text-lg font-bold mb-4">Historial del periodo</h3>
+                        <div id="income-list" class="space-y-3 max-h-64 overflow-y-auto pr-1">
+                            <p class="text-gray-500 text-sm">No hay ingresos registrados en este periodo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Solicitudes de Proyectos -->
+                <div class="space-y-6">
+                    <div class="nova-card rounded-2xl p-6 h-full flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display text-lg font-bold flex items-center gap-2">
+                                <i data-lucide="inbox" class="w-5 h-5 text-nova-purple"></i>
+                                Solicitudes de Proyectos
+                            </h3>
+                            <span id="requests-count" class="px-2.5 py-0.5 rounded-full bg-nova-purple/20 text-nova-purple text-xs font-bold">0</span>
+                        </div>
+                        <div id="requests-list" class="space-y-4 overflow-y-auto max-h-[520px] pr-1 flex-1">
+                            <p class="text-gray-500 text-sm">Aún no hay solicitudes de clientes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de Gestión de Dudas / Ayuda en el Admin -->
+            <div class="mt-8 nova-card rounded-2xl p-6 border-nova-cyan/30">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="font-display text-lg font-bold flex items-center gap-2">
+                        <i data-lucide="life-buoy" class="w-5 h-5 text-nova-cyan"></i>
+                        Dudas de Ayuda por Responder
+                    </h3>
+                    <span id="admin-help-count" class="px-2.5 py-0.5 rounded-full bg-nova-cyan/20 text-nova-cyan text-xs font-bold">0</span>
+                </div>
+                <div id="admin-help-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <p class="text-gray-500 text-sm">No hay dudas de usuarios todavía.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+
+        // Menú móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Cerrar menú móvil al hacer clic en un enlace
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Manejo del formulario de contacto con modal personalizado + guardado en el panel
+        const contactForm = document.getElementById('contact-form');
+        const successModal = document.getElementById('success-modal');
+        const closeModal = document.getElementById('close-modal');
+
+        // Estado en memoria para ingresos y solicitudes
+        let projectRequests = [];
+        let incomeEntries = [];
+        let helpQuestions = [];
+        let currentPeriod = 'today';
+
+        // Copiar número de Bizum (compatible con iframe)
+        const copyBizumBtn = document.getElementById('copy-bizum-btn');
+        const copyBizumText = document.getElementById('copy-bizum-text');
+        copyBizumBtn.addEventListener('click', () => {
+            const tempInput = document.createElement('input');
+            tempInput.value = '+34 620 41 63 24';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            copyBizumText.textContent = '¡Copiado!';
+            setTimeout(() => {
+                copyBizumText.textContent = 'Copiar';
+            }, 2000);
+        });
+
+        // Envío de dudas en el Panel de Ayuda
+        const helpForm = document.getElementById('help-form');
+        const helpSentMsg = document.getElementById('help-sent-msg');
+        helpForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newQuestion = {
+                id: Date.now(),
+                name: document.getElementById('help-name').value.trim(),
+                question: document.getElementById('help-question').value.trim(),
+                answer: '',
+                fecha: new Date().toLocaleDateString('es-ES')
+            };
+            helpQuestions.unshift(newQuestion);
+            renderHelpLists();
+            helpForm.reset();
+            helpSentMsg.classList.remove('hidden');
+            setTimeout(() => helpSentMsg.classList.add('hidden'), 3500);
+        });
+
+        // Renderizar dudas tanto en la web pública como en el Panel Admin
+        function renderHelpLists() {
+            const publicList = document.getElementById('public-help-list');
+            const adminList = document.getElementById('admin-help-list');
+            const adminCount = document.getElementById('admin-help-count');
+            adminCount.textContent = helpQuestions.length;
+
+            if (helpQuestions.length === 0) {
+                publicList.innerHTML = '<p class="text-gray-500 text-sm">Aún no hay dudas publicadas. ¡Sé el primero en preguntar!</p>';
+                adminList.innerHTML = '<p class="text-gray-500 text-sm">No hay dudas de usuarios todavía.</p>';
+                return;
+            }
+
+            publicList.innerHTML = helpQuestions.map(q => `
+                <div class="p-4 rounded-xl bg-black/40 border border-white/10 space-y-2">
+                    <div class="flex items-center justify-between text-xs text-gray-400">
+                        <span class="font-semibold text-white">${q.name}</span>
+                        <span>${q.fecha}</span>
+                    </div>
+                    <p class="text-sm text-gray-200">${q.question}</p>
+                    ${q.answer
+                        ? `<div class="mt-2 p-3 rounded-lg bg-nova-blue/10 border border-nova-blue/30 text-xs text-nova-cyan"><strong class="text-white">Nova Studio:</strong> ${q.answer}</div>`
+                        : `<div class="text-[11px] text-amber-400/90 italic">Esperando respuesta...</div>`
+                    }
+                </div>
+            `).join('');
+
+            adminList.innerHTML = helpQuestions.map(q => `
+                <div class="p-4 rounded-xl bg-black/40 border border-white/10 space-y-3">
+                    <div class="flex items-center justify-between text-xs text-gray-400">
+                        <span class="font-bold text-white">${q.name}</span>
+                        <span>${q.fecha}</span>
+                    </div>
+                    <p class="text-sm text-gray-300">${q.question}</p>
+                    <form onsubmit="replyHelp(event, ${q.id})" class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-white/5">
+                        <input type="text" id="reply-input-${q.id}" value="${q.answer.replace(/"/g, '&quot;')}" placeholder="Escribe tu respuesta..." class="flex-1 px-3 py-2 rounded-lg bg-black/60 border border-white/10 text-xs text-white focus:outline-none focus:border-nova-cyan">
+                        <button type="submit" class="px-4 py-2 rounded-lg btn-nova text-xs font-semibold text-white whitespace-nowrap">Responder</button>
+                    </form>
+                </div>
+            `).join('');
+        }
+
+        // Guardar respuesta desde el Panel Admin
+        window.replyHelp = function(e, id) {
+            e.preventDefault();
+            const input = document.getElementById(`reply-input-${id}`);
+            const item = helpQuestions.find(q => q.id === id);
+            if (item && input) {
+                item.answer = input.value.trim();
+                renderHelpLists();
+            }
+        };
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newRequest = {
+                id: Date.now(),
+                nombre: document.getElementById('nombre').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                servicio: document.getElementById('servicio').value,
+                descripcion: document.getElementById('descripcion').value.trim(),
+                fecha: new Date().toLocaleDateString('es-ES')
+            };
+            projectRequests.unshift(newRequest);
+            renderRequests();
+
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+            contactForm.reset();
+        });
+
+        closeModal.addEventListener('click', () => {
+            successModal.classList.add('hidden');
+            successModal.classList.remove('flex');
+        });
+
+        // Lógica del Panel de Administración
+        const adminLoginModal = document.getElementById('admin-login-modal');
+        const adminPanel = document.getElementById('admin-panel');
+        const openAdminDesktop = document.getElementById('open-admin-desktop');
+        const openAdminMobile = document.getElementById('open-admin-mobile');
+        const closeLoginModal = document.getElementById('close-login-modal');
+        const closeAdminPanel = document.getElementById('close-admin-panel');
+        const adminLoginForm = document.getElementById('admin-login-form');
+        const adminPasswordInput = document.getElementById('admin-password');
+        const loginError = document.getElementById('login-error');
+
+        function openLogin() {
+            mobileMenu.classList.add('hidden');
+            adminPasswordInput.value = '';
+            loginError.classList.add('hidden');
+            adminLoginModal.classList.remove('hidden');
+            adminLoginModal.classList.add('flex');
+            adminPasswordInput.focus();
+        }
+
+        openAdminDesktop.addEventListener('click', openLogin);
+        openAdminMobile.addEventListener('click', openLogin);
+
+        closeLoginModal.addEventListener('click', () => {
+            adminLoginModal.classList.add('hidden');
+            adminLoginModal.classList.remove('flex');
+        });
+
+        closeAdminPanel.addEventListener('click', () => {
+            adminPanel.classList.add('hidden');
+        });
+
+        adminLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (adminPasswordInput.value === '1899') {
+                adminLoginModal.classList.add('hidden');
+                adminLoginModal.classList.remove('flex');
+                adminPanel.classList.remove('hidden');
+                renderIncome();
+                renderRequests();
+                renderHelpLists();
+            } else {
+                loginError.classList.remove('hidden');
+            }
+        });
+
+        // Configurar fecha de hoy por defecto en el formulario de ingresos
+        const incomeDateInput = document.getElementById('income-date');
+        const todayStr = new Date().toISOString().split('T')[0];
+        incomeDateInput.value = todayStr;
+
+        // Registrar nuevo ingreso
+        const incomeForm = document.getElementById('income-form');
+        incomeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('income-amount').value);
+            const date = incomeDateInput.value;
+            const note = document.getElementById('income-note').value.trim() || 'Ingreso diario';
+            if (isNaN(amount) || !date) return;
+
+            incomeEntries.unshift({ id: Date.now(), amount, date, note });
+            document.getElementById('income-amount').value = '';
+            document.getElementById('income-note').value = '';
+            renderIncome();
+        });
+
+        // Botones de filtro por periodo
+        const periodBtns = document.querySelectorAll('.period-btn');
+        const periodLabels = {
+            today: 'Hoy',
+            week: 'Última semana (7 días)',
+            month: 'Último mes (30 días)',
+            year: 'Último año (365 días)'
+        };
+
+        periodBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentPeriod = btn.dataset.period;
+                periodBtns.forEach(b => {
+                    b.classList.remove('bg-nova-blue', 'text-black');
+                    b.classList.add('bg-white/10', 'text-gray-300');
+                });
+                btn.classList.remove('bg-white/10', 'text-gray-300');
+                btn.classList.add('bg-nova-blue', 'text-black');
+                renderIncome();
+            });
+        });
+
+        function renderIncome() {
+            const now = new Date();
+            now.setHours(23, 59, 59, 999);
+            const start = new Date();
+            start.setHours(0, 0, 0, 0);
+
+            if (currentPeriod === 'week') start.setDate(start.getDate() - 6);
+            else if (currentPeriod === 'month') start.setDate(start.getDate() - 29);
+            else if (currentPeriod === 'year') start.setDate(start.getDate() - 364);
+
+            const filtered = incomeEntries.filter(entry => {
+                const entryDate = new Date(entry.date + 'T12:00:00');
+                return entryDate >= start && entryDate <= now;
+            });
+
+            const total = filtered.reduce((sum, item) => sum + item.amount, 0);
+            document.getElementById('total-income-display').textContent = total.toFixed(2) + ' €';
+            document.getElementById('income-period-label').textContent = 'Mostrando ingresos de: ' + periodLabels[currentPeriod];
+
+            const listEl = document.getElementById('income-list');
+            if (filtered.length === 0) {
+                listEl.innerHTML = '<p class="text-gray-500 text-sm">No hay ingresos registrados en este periodo.</p>';
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(item => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/5">
+                    <div>
+                        <div class="text-sm font-medium text-white">${item.note}</div>
+                        <div class="text-xs text-gray-400">${item.date}</div>
+                    </div>
+                    <div class="font-display font-bold text-nova-blue">+${item.amount.toFixed(2)} €</div>
+                </div>
+            `).join('');
+        }
+
+        function renderRequests() {
+            document.getElementById('requests-count').textContent = projectRequests.length;
+            const listEl = document.getElementById('requests-list');
+            if (projectRequests.length === 0) {
+                listEl.innerHTML = '<p class="text-gray-500 text-sm">Aún no hay solicitudes de clientes.</p>';
+                return;
+            }
+
+            listEl.innerHTML = projectRequests.map(req => `
+                <div class="p-4 rounded-xl bg-black/40 border border-white/10 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-display font-bold text-white text-sm">${req.nombre}</span>
+                        <span class="text-[11px] text-gray-400">${req.fecha}</span>
+                    </div>
+                    <div class="text-xs text-nova-purple font-medium">${req.servicio}</div>
+                    <div class="text-xs text-gray-400">${req.email}</div>
+                    <p class="text-xs text-gray-300 pt-2 border-t border-white/5">${req.descripcion}</p>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
